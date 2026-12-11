@@ -1,0 +1,26 @@
+# Participant data and all outputs are never committed
+inputs/
+inputs*/
+bmj_revision_outputs/
+00_local_data/
+*.csv
+*.tsv
+*.txt
+*.rds
+*.RData
+*.rda
+*.xlsx
+*.xls
+*.sav
+*.dta
+*.docx
+*.pdf
+*.tif
+*.tiff
+*.png
+*.zip
+# R and system files
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
