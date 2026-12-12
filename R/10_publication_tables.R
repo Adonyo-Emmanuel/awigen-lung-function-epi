@@ -51,6 +51,9 @@ outcome_labels <- c(
 # Primary definitions (GLI-Global, 00_config.R), stated in every title that uses them
 primary_def <- c(airflow_obstruction = "FEV₁/FVC <LLN, GLI-Global",
                  lung_restriction = "FVC <LLN with FEV₁/FVC ≥LLN, GLI-Global")
+# Row labels in every table follow one format: "Outcome; definition (equation)"
+row_def <- c(airflow_obstruction = "FEV₁/FVC <LLN (GLI-Global)",
+             lung_restriction = "FVC <LLN with FEV₁/FVC ≥LLN (GLI-Global)")
 
 # ---- Confidentiality: counts below 5 are shown as "<5" (with no percentage) ----
 small_n <- 5
@@ -213,31 +216,31 @@ for (qc_set in names(qc_sets)) {
     lln_fev1 = "LLN FEV₁ (L)", lln_fvc = "LLN FVC (L)",
     lln_ratio = "LLN FEV₁/FVC", lln_pef = "LLN PEF (L/min)",
     quality_grade = "ATS/ERS-based quality grade",
-    airflow_obstruction_cat = paste0(outcome_labels[["airflow_obstruction"]], " (", primary_def[["airflow_obstruction"]], ")"),
-    lung_restriction_cat = paste0(outcome_labels[["lung_restriction"]], " (", primary_def[["lung_restriction"]], ")"),
+    airflow_obstruction_cat = paste0(outcome_labels[["airflow_obstruction"]], "; ", row_def[["airflow_obstruction"]]),
+    lung_restriction_cat = paste0(outcome_labels[["lung_restriction"]], "; ", row_def[["lung_restriction"]]),
     airflow_obstruction = outcome_labels[["airflow_obstruction"]],
     lung_restriction = outcome_labels[["lung_restriction"]],
-    obstruction_cat = paste(outcome_labels[["obstruction_fixed"]], "(FEV₁/FVC <0.7)"),
+    obstruction_cat = "Airflow obstruction; FEV₁/FVC <0.70",
     gold2plus_cat = "GOLD 2 or higher (GLI-Global)",
     obstruction_fixed = outcome_labels[["obstruction_fixed"]],
-    copd_lln_nhanes3_cat = "Airflow obstruction, FEV\u2081/FVC <LLN (NHANES III African American)",
-    copd_lln_gli2012_cat = "Airflow obstruction, FEV\u2081/FVC <LLN (GLI-2012 African American)",
-    copd_lln_gli2012other_cat = "Airflow obstruction, FEV\u2081/FVC <LLN (GLI-2012 Other)",
-    copd_lln_gliglobal_cat = "Airflow obstruction, FEV\u2081/FVC <LLN (GLI-Global)",
+    copd_lln_nhanes3_cat = "Airflow obstruction; FEV\u2081/FVC <LLN (NHANES III African American)",
+    copd_lln_gli2012_cat = "Airflow obstruction; FEV\u2081/FVC <LLN (GLI-2012 African American)",
+    copd_lln_gli2012other_cat = "Airflow obstruction; FEV\u2081/FVC <LLN (GLI-2012 Other)",
+    copd_lln_gliglobal_cat = "Airflow obstruction; FEV\u2081/FVC <LLN (GLI-Global)",
     gold_gli2012other_cat = "GOLD stage (GLI-2012 Other)",
-    restriction_pct80_gli2012other_cat = paste(outcome_labels[["low_fvc_pct80"]], "(FEV\u2081/FVC \u22650.7, FVC <80% predicted, GLI-2012 Other)"),
-    fvc_lln_gli2012other_cat = "FVC <LLN (GLI-2012 Other)",
-    fvc_lln_preserved_gli2012other_cat = "FVC <LLN with FEV\u2081/FVC \u2265LLN (GLI-2012 Other)",
+    restriction_pct80_gli2012other_cat = "Restrictive spirometric pattern; FVC <80% predicted with FEV\u2081/FVC \u22650.70 (GLI-2012 Other)",
+    fvc_lln_gli2012other_cat = "Restrictive spirometric pattern; FVC <LLN regardless of FEV\u2081/FVC (GLI-2012 Other)",
+    fvc_lln_preserved_gli2012other_cat = "Restrictive spirometric pattern; FVC <LLN with FEV\u2081/FVC \u2265LLN (GLI-2012 Other)",
     gold_gli2012_cat = "GOLD stage (GLI-2012 African American)",
     gold_gliglobal_cat = "GOLD stage (GLI-Global)",
-    restriction_pct80_gli2012_cat = paste(outcome_labels[["low_fvc_pct80"]], "(FEV\u2081/FVC \u22650.7, FVC <80% predicted, GLI-2012 African American)"),
-    restriction_pct80_gliglobal_cat = paste(outcome_labels[["low_fvc_pct80"]], "(FEV\u2081/FVC \u22650.7, FVC <80% predicted, GLI-Global)"),
-    fvc_lln_nhanes3_cat = "FVC <LLN (NHANES III African American)",
-    fvc_lln_gli2012_cat = "FVC <LLN (GLI-2012 African American)",
-    fvc_lln_gliglobal_cat = "FVC <LLN (GLI-Global)",
-    fvc_lln_preserved_nhanes3_cat = "FVC <LLN with FEV\u2081/FVC \u2265LLN (NHANES III African American)",
-    fvc_lln_preserved_gli2012_cat = "FVC <LLN with FEV\u2081/FVC \u2265LLN (GLI-2012 African American)",
-    fvc_lln_preserved_gliglobal_cat = "FVC <LLN with FEV\u2081/FVC \u2265LLN (GLI-Global)",
+    restriction_pct80_gli2012_cat = "Restrictive spirometric pattern; FVC <80% predicted with FEV\u2081/FVC \u22650.70 (GLI-2012 African American)",
+    restriction_pct80_gliglobal_cat = "Restrictive spirometric pattern; FVC <80% predicted with FEV\u2081/FVC \u22650.70 (GLI-Global)",
+    fvc_lln_nhanes3_cat = "Restrictive spirometric pattern; FVC <LLN regardless of FEV\u2081/FVC (NHANES III African American)",
+    fvc_lln_gli2012_cat = "Restrictive spirometric pattern; FVC <LLN regardless of FEV\u2081/FVC (GLI-2012 African American)",
+    fvc_lln_gliglobal_cat = "Restrictive spirometric pattern; FVC <LLN regardless of FEV\u2081/FVC (GLI-Global)",
+    fvc_lln_preserved_nhanes3_cat = "Restrictive spirometric pattern; FVC <LLN with FEV\u2081/FVC \u2265LLN (NHANES III African American)",
+    fvc_lln_preserved_gli2012_cat = "Restrictive spirometric pattern; FVC <LLN with FEV\u2081/FVC \u2265LLN (GLI-2012 African American)",
+    fvc_lln_preserved_gliglobal_cat = "Restrictive spirometric pattern; FVC <LLN with FEV\u2081/FVC \u2265LLN (GLI-Global)",
     low_fvc_pct80 = outcome_labels[["low_fvc_pct80"]]
   )
 
@@ -500,12 +503,12 @@ equation_labels <- c(GLI_Global = "GLI-Global (race-neutral, main)", NHANES3_AA 
                      GLI2012_AA = "GLI-2012 (African American)")
 sample_labels <- c(ATS_ERS_2019_150mL = "ATS/ERS 150 mL repeatability criterion (main)", Main = "250 mL repeatability criterion (sensitivity)")
 definition_labels <- c(
-  airflow_obstruction = paste0("Airflow obstruction; ", primary_def[["airflow_obstruction"]]),
-  lung_restriction = paste0("Restrictive spirometric pattern; ", primary_def[["lung_restriction"]]),
-  obstruction_fixed = "Airflow obstruction; FEV₁/FVC <0.7",
+  airflow_obstruction = paste0("Airflow obstruction; ", row_def[["airflow_obstruction"]]),
+  lung_restriction = paste0("Restrictive spirometric pattern; ", row_def[["lung_restriction"]]),
+  obstruction_fixed = "Airflow obstruction; FEV₁/FVC <0.70",
   obstruction_lln = "Airflow obstruction; FEV₁/FVC <LLN",
-  low_fvc_pct80 = "Restrictive spirometric pattern (FEV₁/FVC ≥0.7, FVC <80% predicted)",
-  low_fvc_lln_any = "Restrictive spirometric pattern; FVC <LLN",
+  low_fvc_pct80 = "Restrictive spirometric pattern; FVC <80% predicted with FEV₁/FVC ≥0.70",
+  low_fvc_lln_any = "Restrictive spirometric pattern; FVC <LLN regardless of FEV₁/FVC",
   low_fvc_lln_preserved = "Restrictive spirometric pattern; FVC <LLN with FEV₁/FVC ≥LLN",
   fev1 = outcome_labels[["fev1"]], fvc = outcome_labels[["fvc"]], fev1_fvc = outcome_labels[["fev1_fvc"]])
 term_label <- function(term) {
@@ -848,12 +851,12 @@ if (length(t2)) all_tabs <- c(all_tabs, t2) else
 grid_eqs <- c(GLI_Global = "GLI-Global", NHANES3_AA = "NHANES III African American",
               GLI2012_AA = "GLI-2012 African American")
 grid_family <- data.frame(
-  stem = c("Airflow obstruction; FEV\u2081/FVC <LLN", "Restrictive spirometric pattern (FEV\u2081/FVC \u22650.7, FVC <80% predicted)",
-           "Restrictive spirometric pattern; FVC <LLN", "Restrictive spirometric pattern; FVC <LLN with FEV\u2081/FVC \u2265LLN"),
+  stem = c("Airflow obstruction; FEV\u2081/FVC <LLN", "Restrictive spirometric pattern; FVC <80% predicted with FEV\u2081/FVC \u22650.70",
+           "Restrictive spirometric pattern; FVC <LLN regardless of FEV\u2081/FVC", "Restrictive spirometric pattern; FVC <LLN with FEV\u2081/FVC \u2265LLN"),
   prev_col = c("copd_lln", "restriction_pct80", "fvc_lln", "fvc_lln_preserved"),
   model_outcome = c("obstruction_lln", "low_fvc_pct80", "low_fvc_lln_any", "low_fvc_lln_preserved"))
 grid_defs <- bind_rows(
-  data.frame(label = "Airflow obstruction; FEV\u2081/FVC <0.7", prev_col = "copd_fixed", prev_eq = "NHANES3_AA",
+  data.frame(label = "Airflow obstruction; FEV\u2081/FVC <0.70", prev_col = "copd_fixed", prev_eq = "NHANES3_AA",
              model_outcome = "obstruction_fixed", model_eq = "Not equation-dependent"),
   bind_rows(lapply(seq_len(nrow(grid_family)), function(i) data.frame(
     label = paste0(grid_family$stem[i], " (", grid_eqs, ")"), prev_col = grid_family$prev_col[i],
@@ -876,7 +879,7 @@ if (!is.null(gp)) {
     plain_ft(tab, c("Case definition", hdr_N(rep(sites_order, 2), Ns))) %>%
       span_header(c(" " = 1, setNames(rep(length(sites_order), 2), qc_labels))),
     "Table {ST:grid_prevalence} Prevalence of airflow obstruction and restrictive spirometric pattern under each case definition, reference equation and repeatability criterion, by study site, n (%).",
-    paste("Airflow obstruction by FEV₁/FVC <0.7 does not depend on the reference equation.", note_small), c(2.4))
+    paste("Airflow obstruction by FEV₁/FVC <0.70 does not depend on the reference equation.", note_small), c(2.4))
 }
 if (!is.null(gm)) {
   gm2 <- bind_rows(lapply(seq_len(nrow(grid_defs)), function(i) {
